@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Command line entry point: `sourceaudit [options] <command>`."""
+"""Command line entry point: `babata [options] <command>`."""
 from __future__ import annotations
 
 import argparse
@@ -11,11 +11,11 @@ from .config import load
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        prog="sourceaudit",
+        prog="babata",
         description="Was this number produced by a real run? Evidence, hash chain and claim->run binding.",
     )
     ap.add_argument("-c", "--config", default="audit.toml", help="path to audit.toml")
-    ap.add_argument("--version", action="version", version="source-audit 0.1.0")
+    ap.add_argument("--version", action="version", version="devil-babata 0.1.0")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check", help="run the five source checks")
     sub.add_parser("drill", help="break a copy on purpose and assert that a check catches it")

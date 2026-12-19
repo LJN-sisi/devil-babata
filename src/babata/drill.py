@@ -70,7 +70,7 @@ DRILLS = [
 def run(cfg) -> list[dict]:
     out = []
     for name, mutate, target in DRILLS:
-        tmp = Path(tempfile.mkdtemp(prefix="sourceaudit-drill-"))
+        tmp = Path(tempfile.mkdtemp(prefix="babata-drill-"))
         try:
             _copy_project(cfg.root, tmp)
             mutate(tmp)

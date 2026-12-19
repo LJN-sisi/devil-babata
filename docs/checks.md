@@ -46,7 +46,7 @@ documents = [...]            # audit.toml 里列的发表文本（kinds 扫描�
 ## 三、记录一次运行
 
 ```python
-from sourceaudit.evidence import record_run, spec_hash
+from babata.evidence import record_run, spec_hash
 
 record_run(".", "r_auc", spec={"judge": "rule-v1", "seed": 0},
            inputs=["data/results.csv"],
@@ -60,9 +60,9 @@ record_run(".", "r_auc", spec={"judge": "rule-v1", "seed": 0},
 
 ## 四、怎么加一条检查
 
-1. 在 `src/sourceaudit/checks.py` 写 `def check_xxx(cfg) -> list[Finding]`；
+1. 在 `src/babata/checks.py` 写 `def check_xxx(cfg) -> list[Finding]`；
 2. 加进 `CHECKS` 列表；
-3. 在 `src/sourceaudit/drill.py` 加一个破坏动作与期望检查名；
+3. 在 `src/babata/drill.py` 加一个破坏动作与期望检查名；
 4. 同步 `README.md` 的表格与 `examples/mini_project`（如果想演示）。
 
 > 没有反例的检查不值得信任：至少在 `drill` 里留一个。

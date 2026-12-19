@@ -3,13 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "source-audit"
+name = "devil-babata"
 version = "0.1.0"
 description = "Was this number produced by a real run? Evidence, hash chain and claim->run binding for research claims."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
-authors = [{ name = "source-audit contributors" }]
+authors = [{ name = "devil-babata contributors" }]
 keywords = ["reproducibility", "provenance", "audit", "research", "hash-chain"]
 classifiers = [
   "License :: OSI Approved :: Apache Software License",
@@ -18,7 +18,7 @@ classifiers = [
 ]
 
 [project.scripts]
-sourceaudit = "sourceaudit.cli:main"
+babata = "babata.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

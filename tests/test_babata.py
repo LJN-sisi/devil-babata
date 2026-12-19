@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Tests for source-audit. No third-party dependencies."""
+"""Tests for devil-babata. No third-party dependencies."""
 import json
 import os
 import shutil
@@ -14,14 +14,14 @@ EXAMPLE = ROOT / "examples" / "mini_project"
 CONFIG = EXAMPLE / "audit.toml"
 sys.path.insert(0, str(ROOT / "src"))
 
-from sourceaudit.evidence import record_run, spec_hash, verify_chain  # noqa: E402
+from babata.evidence import record_run, spec_hash, verify_chain  # noqa: E402
 
 
 def run(*args, config=CONFIG):
     env = dict(os.environ)
     env["PYTHONPATH"] = str(ROOT / "src")
     return subprocess.run(
-        [sys.executable, "-m", "sourceaudit.cli", "-c", str(config), *args],
+        [sys.executable, "-m", "babata.cli", "-c", str(config), *args],
         cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env,
     )
 
@@ -38,7 +38,7 @@ class TestSourceAudit(unittest.TestCase):
         self.assertIn("5 / 5", r.stdout)
 
     def test_3_chain_tamper_is_caught(self):
-        tmp = Path(tempfile.mkdtemp(prefix="sourceaudit-test-"))
+        tmp = Path(tempfile.mkdtemp(prefix="babata-test-"))
         try:
             dest = tmp / "proj"
             shutil.copytree(EXAMPLE, dest)
@@ -54,7 +54,7 @@ class TestSourceAudit(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
     def test_4_record_run_and_chain(self):
-        tmp = Path(tempfile.mkdtemp(prefix="sourceaudit-rec-"))
+        tmp = Path(tempfile.mkdtemp(prefix="babata-rec-"))
         try:
             (tmp / "data").mkdir()
             (tmp / "data" / "in.csv").write_text("x\n1\n", encoding="utf-8")

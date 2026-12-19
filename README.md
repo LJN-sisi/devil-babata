@@ -1,17 +1,18 @@
-# source-audit
+# babata — an execution-evidence auditor
 
 **Was this number produced by a real run?**
 
-A research paper can agree with itself and still be wrong at the root: a number that
-never came from a run, an output edited after the run, the same symbol measured under
-two different instruments, four failed samples quietly dropped from a denominator.
+`devil-babata` (command: `babata`) is an execution-evidence auditor for research claims.
+A paper can agree with itself and still be wrong at the root: a number that never came
+from a run, an output edited after the run, the same symbol measured under two different
+instruments, four failed samples quietly dropped from a denominator.
 
-`source-audit` checks that layer. It binds every number in your document to a
+`babata` checks that layer. It binds every number in your document to a
 **recorded run**, fingerprints the measurement definition, enforces
 `total == used + excluded`, and keeps the records in an append-only hash chain.
 
 > This is one of two sibling projects:
-> - **source-audit** (this repository) — was the number produced by a real run?
+> - **devil-babata** (this repository, CLI `babata`) — was the number produced by a real run?
 > - [`paper-audit-pipeline`](https://github.com/<org>/paper-audit-pipeline) — does the document agree with itself?
 >
 > They are independent on purpose: no shared package, no runtime dependency. Use one or both.
@@ -32,9 +33,9 @@ two different instruments, four failed samples quietly dropped from a denominato
 python -m pip install -e .          # Python >= 3.11, no dependencies outside the standard library
 
 cd examples/mini_project
-sourceaudit check                   # five checks
-sourceaudit drill                   # 5 / 5 checks fire when provoked
-sourceaudit report                  # -> reports/REPORT.md
+babata check                   # five checks
+babata drill                   # 5 / 5 checks fire when provoked
+babata report                  # -> reports/REPORT.md
 ```
 
 Expected:
@@ -52,7 +53,7 @@ Expected:
 `run.py` in the example is the whole workflow: compute, write the output, record the run.
 
 ```python
-from sourceaudit.evidence import record_run, spec_hash
+from babata.evidence import record_run, spec_hash
 
 # ... your analysis writes runs/r_auc/out.json ...
 record_run(".", "r_auc", spec={"judge": "rule-v1", "anchor": "prompt_end", "seed": 0},
@@ -101,9 +102,9 @@ Paths resolve against the directory holding `audit.toml`, so the project is relo
 
 | command | effect |
 |---|---|
-| `sourceaudit check` | run the five checks on the current project |
-| `sourceaudit drill` | break a throw-away copy five ways and assert the right check fires |
-| `sourceaudit report` | write `reports/REPORT.md` (checks + chain head) |
+| `babata check` | run the five checks on the current project |
+| `babata drill` | break a throw-away copy five ways and assert the right check fires |
+| `babata report` | write `reports/REPORT.md` (checks + chain head) |
 
 ## Tamper evidence, not tamper proof
 
@@ -135,14 +136,14 @@ Design notes and the full rule list are in Chinese: [`docs/architecture.md`](doc
 ## Layout
 
 ```
-src/sourceaudit/
+src/babata/
   config.py     audit.toml loader
   util.py       small helpers
   evidence.py   record_run / read_index / verify_chain / spec_hash
   checks.py     the five checks; CHECKS is the registry
   report.py     run + render -> reports/REPORT.md
   drill.py      mutations + expected failing check
-  cli.py        the `sourceaudit` command
+  cli.py        the `babata` command
 examples/mini_project/   runnable example (data -> run -> claims -> documents)
 tests/         4 tests (stdlib unittest)
 docs/           design notes (Chinese)
