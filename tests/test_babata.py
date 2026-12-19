@@ -72,6 +72,66 @@ class TestSourceAudit(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_5_report_writes_three_files(self):
+        tmp = Path(tempfile.mkdtemp(prefix="babata-rep-"))
+        try:
+            r = run("report", "--out", str(tmp))
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            for name in ("REPORT.html", "REPORT.md", "report.json"):
+                self.assertTrue((tmp / name).exists(), name)
+            d = json.loads((tmp / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(d["schema"], "audit-report/1")
+            self.assertEqual(d["verdict"], "pass")
+            self.assertEqual(d["summary"]["checks"], 5)
+            self.assertEqual(len(d["checks"]), 5)
+            self.assertTrue(d["report_sha256"])
+            h = (tmp / "REPORT.html").read_text(encoding="utf-8")
+            self.assertIn("<!doctype html>", h)
+            self.assertIn("AUDITED", h)
+            self.assertIn("中文摘要", h)
+            self.assertIn("What this does not establish", h)
+            self.assertNotIn("http://", h)
+            self.assertNotIn("https://", h)
+            self.assertNotIn("src=", h)
+            self.assertNotIn("<link", h)
+            self.assertLess(len(h), 200_000)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_6_report_fingerprint_is_deterministic(self):
+        tmp = Path(tempfile.mkdtemp(prefix="babata-det-"))
+        try:
+            (tmp / "a").mkdir()
+            (tmp / "b").mkdir()
+            self.assertEqual(run("report", "--out", str(tmp / "a")).returncode, 0)
+            self.assertEqual(run("report", "--out", str(tmp / "b")).returncode, 0)
+            a = json.loads((tmp / "a" / "report.json").read_text(encoding="utf-8"))
+            b = json.loads((tmp / "b" / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(a["report_sha256"], b["report_sha256"])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_7_failed_report_is_red(self):
+        tmp = Path(tempfile.mkdtemp(prefix="babata-fail-"))
+        try:
+            dest = tmp / "proj"
+            shutil.copytree(EXAMPLE, dest)
+            claims = dest / "meta" / "claims.json"
+            d = json.loads(claims.read_text(encoding="utf-8"))
+            d["claims"][0]["value"] = "0.999"
+            claims.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+            out = tmp / "rep"
+            r = run("report", "--out", str(out), config=dest / "audit.toml")
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+            rep = json.loads((out / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(rep["verdict"], "fail")
+            self.assertTrue(rep["findings"])
+            h = (out / "REPORT.html").read_text(encoding="utf-8")
+            self.assertIn("FAILED", h)
+            self.assertIn("Findings", h)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()

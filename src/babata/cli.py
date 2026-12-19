@@ -19,7 +19,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check", help="run the five source checks")
     sub.add_parser("drill", help="break a copy on purpose and assert that a check catches it")
-    sub.add_parser("report", help="write reports/REPORT.md")
+    rp = sub.add_parser("report", help="write the Audit Passport (REPORT.html, REPORT.md, report.json)")
+    rp.add_argument("--out", default=None, help="output directory (default: reports/)")
 
     args = ap.parse_args(argv)
     cfg = load(args.config)
@@ -30,9 +31,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if report.all_ok(res) else 1
 
     if args.cmd == "report":
-        path = report.report(cfg)
-        print("wrote", path)
-        return 0
+        out = report.write_report(cfg, args.out)
+        print("%s | report sha256 %s" % (out["verdict"].upper(), out["sha"][:16]))
+        print("wrote", out["dir"], "(REPORT.html, REPORT.md, report.json)")
+        return 0 if out["verdict"] == "pass" else 1
 
     if args.cmd == "drill":
         res = drill.run(cfg)
