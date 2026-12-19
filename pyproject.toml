@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "source-audit"
+version = "0.1.0"
+description = "Was this number produced by a real run? Evidence, hash chain and claim->run binding for research claims."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "source-audit contributors" }]
+keywords = ["reproducibility", "provenance", "audit", "research", "hash-chain"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+
+[project.scripts]
+sourceaudit = "sourceaudit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

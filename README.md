@@ -1,0 +1,153 @@
+# source-audit
+
+**Was this number produced by a real run?**
+
+A research paper can agree with itself and still be wrong at the root: a number that
+never came from a run, an output edited after the run, the same symbol measured under
+two different instruments, four failed samples quietly dropped from a denominator.
+
+`source-audit` checks that layer. It binds every number in your document to a
+**recorded run**, fingerprints the measurement definition, enforces
+`total == used + excluded`, and keeps the records in an append-only hash chain.
+
+> This is one of two sibling projects:
+> - **source-audit** (this repository) — was the number produced by a real run?
+> - [`paper-audit-pipeline`](https://github.com/<org>/paper-audit-pipeline) — does the document agree with itself?
+>
+> They are independent on purpose: no shared package, no runtime dependency. Use one or both.
+
+## The five checks
+
+| check | rule | what it catches |
+|---|---|---|
+| `evidence` | the hash chain verifies; every claim's run exists, succeeded, and its output still hashes to what the run recorded | a number with no run behind it; an output edited afterwards |
+| `recompute` | the value in the document equals the value extracted from the run's output (`json_path`) | a number that changed after the run |
+| `spec` | the claim was measured under the same definition as its run (`spec_hash` = fingerprint of judge / anchor / seed / prompt set) | same name, different instrument |
+| `conservation` | every run: `total == used + sum(excluded)` | silently dropped failures, selective reporting |
+| `kinds` | every claim is `measured` / `derived` / `assumed`; an `assumed` value never enters a published document | invented numbers |
+
+## Quick start
+
+```bash
+python -m pip install -e .          # Python >= 3.11, no dependencies outside the standard library
+
+cd examples/mini_project
+sourceaudit check                   # five checks
+sourceaudit drill                   # 5 / 5 checks fire when provoked
+sourceaudit report                  # -> reports/REPORT.md
+```
+
+Expected:
+
+```
+[PASS] evidence  (0 finding(s))
+[PASS] recompute  (0 finding(s))
+[PASS] spec  (0 finding(s))
+[PASS] conservation  (0 finding(s))
+[PASS] kinds  (0 finding(s))
+```
+
+## Recording a run
+
+`run.py` in the example is the whole workflow: compute, write the output, record the run.
+
+```python
+from sourceaudit.evidence import record_run, spec_hash
+
+# ... your analysis writes runs/r_auc/out.json ...
+record_run(".", "r_auc", spec={"judge": "rule-v1", "anchor": "prompt_end", "seed": 0},
+           inputs=["data/results.csv"],
+           outputs=["runs/r_auc/out.json"],
+           counts={"total": 40, "used": 36, "excluded": {"truncated": 4}})
+```
+
+`record_run` is the single writer: it hashes inputs and outputs, writes
+`runs/<run_id>/manifest.json`, appends a record to `runs/index.jsonl` (each record
+carries the hash of the previous one and of its manifest), and moves `runs/HEAD`.
+
+Then `meta/claims.json` binds each number to its run:
+
+```json
+{"claims": [{"id": "slope", "value": "0.042", "kind": "derived", "run": "r_auc",
+             "output": "runs/r_auc/out.json", "json_path": "slope",
+             "spec_hash": "d8a2f52d…"}]}
+```
+
+| manifest field | meaning |
+|---|---|
+| `run_id`, `ts`, `argv` | identity, UTC time, the command that ran |
+| `spec` / `spec_hash` | the measurement definition and its fingerprint |
+| `inputs`, `outputs` | path + sha256 for each file |
+| `counts` | `{total, used, excluded: {reason: n}}` |
+| `status`, `exit_code` | whether the run succeeded |
+
+## Configuration
+
+An *audit project* is any directory with an `audit.toml`:
+
+```toml
+[paths]
+runs = "runs"                     # manifests + hash-chained index + HEAD
+claims = "meta/claims.json"       # number -> run binding
+documents = ["published/paper.md"]  # text that must never contain an assumed value
+
+[state]
+reports = "reports"
+```
+
+Paths resolve against the directory holding `audit.toml`, so the project is relocatable.
+
+## Commands
+
+| command | effect |
+|---|---|
+| `sourceaudit check` | run the five checks on the current project |
+| `sourceaudit drill` | break a throw-away copy five ways and assert the right check fires |
+| `sourceaudit report` | write `reports/REPORT.md` (checks + chain head) |
+
+## Tamper evidence, not tamper proof
+
+Everything lives in one folder. Someone who can rewrite the whole folder can also
+recompute the chain. What this buys is that edits are *visible*: a changed output, a
+changed manifest or a broken link is caught by `evidence`.
+
+To raise the bar, anchor `runs/HEAD` outside the folder: commit `runs/` to a remote,
+tag a release, or timestamp the head. A stronger option — spot re-running a sample of
+runs in a pinned environment — is deliberately out of scope here (cost).
+
+## What this is not
+
+- Not a statistics checker: it never re-derives a p-value. `recompute` compares a
+  declared number against the run's own output, not against the world.
+- Not a substitute for pre-registration: `spec_hash` fingerprints a definition; it
+  cannot tell whether the definition was written before looking at the data.
+- Not tamper proof (see above).
+
+## Why two repositories
+
+A paper-audit pipeline already checks that a document agrees with itself (numbers,
+tables, figures, two language versions, byte-identical builds). That layer cannot
+tell whether the numbers came from a real run — so the source layer lives apart,
+with its own schema, its own example and its own CI.
+
+Design notes and the full rule list are in Chinese: [`docs/architecture.md`](docs/architecture.md), [`docs/checks.md`](docs/checks.md).
+
+## Layout
+
+```
+src/sourceaudit/
+  config.py     audit.toml loader
+  util.py       small helpers
+  evidence.py   record_run / read_index / verify_chain / spec_hash
+  checks.py     the five checks; CHECKS is the registry
+  report.py     run + render -> reports/REPORT.md
+  drill.py      mutations + expected failing check
+  cli.py        the `sourceaudit` command
+examples/mini_project/   runnable example (data -> run -> claims -> documents)
+tests/         4 tests (stdlib unittest)
+docs/           design notes (Chinese)
+```
+
+## License
+
+Apache-2.0 — see [`LICENSE`](LICENSE).

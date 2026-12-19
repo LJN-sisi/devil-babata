@@ -1,0 +1,7 @@
+[paths]
+runs = "runs"
+claims = "meta/claims.json"
+documents = ["published/paper.md"]
+
+[state]
+reports = "reports"
