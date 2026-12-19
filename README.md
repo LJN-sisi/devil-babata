@@ -13,7 +13,7 @@ instruments, four failed samples quietly dropped from a denominator.
 
 > This is one of two sibling projects:
 > - **devil-babata** (this repository, CLI `babata`) — was the number produced by a real run?
-> - [`luban-master`](https://github.com/<org>/luban-master) — does the document agree with itself?
+> - [`luban-master`](https://github.com/LJN-sisi/luban-master) — does the document agree with itself?
 >
 > They are independent on purpose: no shared package, no runtime dependency. Use one or both.
 
