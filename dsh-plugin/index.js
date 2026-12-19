@@ -17,7 +17,16 @@ import { promisify } from 'node:util'
 const execFileAsync = promisify(execFile)
 
 export const name = 'babata-dsh'
-export const inject = ['tools']
+export const inject = ['tools', 'webServer']
+
+const API_PREFIX = '/babata/api'
+const PASSPORT_PATH = '/babata/api/passport'
+/** The most recent report directory produced by babata_report in this process. */
+let lastReportDir = ''
+const THEME_VARS = {
+  light: '--ink:#181818;--paper:#f7f3ea;--panel:#fffdf7;--muted:#6f675c;--rule:#d9d2c2;--accent:#c0392b;--ok:#1e7a4c;--bad:#b3261e',
+  dark: '--ink:#ece7db;--paper:#111110;--panel:#181614;--muted:#9b937f;--rule:#2e2b25;--accent:#ff6a5a;--ok:#4ec27f;--bad:#ff6a5a',
+}
 
 
 const objectSchema = { type: 'object', additionalProperties: true }
@@ -178,6 +187,7 @@ async function doReport(settings, args) {
   }
   const sha = data?.report_sha256 ?? parsed.report_sha256
   const dir = parsed.dir ?? null
+  if (dir) lastReportDir = dir
   const files = dir
     ? (await Promise.all(['REPORT.html', 'REPORT.md', 'report.json'].map(async (f) => (await exists(path.join(dir, f))) ? f : null))).filter(Boolean)
     : []
@@ -189,6 +199,91 @@ async function doReport(settings, args) {
     files,
     summary: data?.summary ?? null,
   }
+}
+
+// --------------------------------------------------------------------------- #
+// The right-sidebar tab reads the passport through a small same-origin route.
+// --------------------------------------------------------------------------- #
+function sendJson(res, status, payload) {
+  res.statusCode = status
+  res.setHeader('content-type', 'application/json; charset=utf-8')
+  res.setHeader('cache-control', 'no-store')
+  res.end(JSON.stringify(payload))
+}
+
+function sendHtml(res, html) {
+  res.statusCode = 200
+  res.setHeader('content-type', 'text/html; charset=utf-8')
+  res.setHeader('cache-control', 'no-store')
+  res.end(html)
+}
+
+/** Pin the report's own palette to the host's light/dark choice. */
+function withTheme(html, theme) {
+  const vars = THEME_VARS[theme === 'dark' ? 'dark' : theme === 'light' ? 'light' : '']
+  if (!vars) return html
+  const style = `<style id="dsh-audit-theme">:root{${vars}}</style>`
+  return html.includes('</head>') ? html.replace('</head>', `${style}</head>`) : style + html
+}
+
+const NO_REPORT = '还没有生成过审计凭证：在上方填入 audit.toml 路径，或先在对话里运行 babata_report。'
+
+async function handlePassport(settings, req, res) {
+  let url
+  try {
+    url = new URL(req.url ?? '/', 'http://127.0.0.1')
+  } catch {
+    sendJson(res, 400, { error: 'bad request' })
+    return
+  }
+  const config = (url.searchParams.get('config') ?? '').trim()
+  const theme = url.searchParams.get('theme') ?? ''
+  let dir = ''
+  if (config !== '') {
+    try {
+      const out = await doReport(settings, { config })
+      dir = out.dir ?? ''
+    } catch (err) {
+      sendJson(res, 409, {
+        error: err instanceof Error ? err.message : String(err),
+        hint: 'Check the audit.toml path; babata_report failed.',
+      })
+      return
+    }
+  } else if (lastReportDir !== '') {
+    dir = lastReportDir
+  } else if (settings.config !== '') {
+    try {
+      const out = await doReport(settings, {})
+      dir = out.dir ?? ''
+    } catch (err) {
+      sendJson(res, 409, { error: err instanceof Error ? err.message : String(err) })
+      return
+    }
+  } else {
+    sendJson(res, 409, { error: 'no-report', hint: NO_REPORT })
+    return
+  }
+  try {
+    const html = await readFile(path.join(dir, 'REPORT.html'), 'utf8')
+    sendHtml(res, withTheme(html, theme))
+  } catch {
+    sendJson(res, 409, { error: 'no-report', hint: NO_REPORT })
+  }
+}
+
+async function handleApi(settings, req, res) {
+  let pathname = ''
+  try {
+    pathname = new URL(req.url ?? '/', 'http://127.0.0.1').pathname
+  } catch {
+    pathname = ''
+  }
+  if (req.method === 'GET' && pathname === PASSPORT_PATH) {
+    await handlePassport(settings, req, res)
+    return
+  }
+  sendJson(res, 404, { error: 'not found' })
 }
 
 export function apply(ctx, config) {
@@ -234,6 +329,22 @@ export function apply(ctx, config) {
           // The registration is already gone.
         }
       }
+    }
+  })
+  ctx.effect(() => {
+    const off = ctx.webServer.register({
+      kind: 'prefix',
+      path: API_PREFIX,
+      handler: (req, res) => {
+        handleApi(settings, req, res).catch((err) => {
+          if (!res.headersSent) {
+            sendJson(res, 500, { error: err instanceof Error ? err.message : String(err) })
+          }
+        })
+      },
+    })
+    return () => {
+      if (typeof off === 'function') off()
     }
   })
 }

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - DeepSeek Harness AI plugin under `dsh-plugin/`: bundle `babata-dsh` registering the model tools `babata_check` and `babata_report`, plus the agent skill `babata-audit`.
+- `dsh-plugin`: right-sidebar page tab **Audit passport (source)** (client.js) that shows `REPORT.html` from `/babata/api/passport`; the palette follows the host theme.
 - `report`: documents referenced by absolute path outside the project root no longer fail `found_at`/path computation.
 
 ## v0.1.0 — 2026-12-20
