@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Babata 源头审计",
+    "description": "执行证据审计：babata_check 对审计项目跑五条检查（evidence / recompute / spec / conservation / kinds），返回每条状态与发现；babata_report 写出审计凭证（REPORT.html / REPORT.md / report.json）。在插件配置里填 audit.toml 路径，或每次调用传 config。需先安装 babata CLI（python -m pip install -e devil-babata）。"
+  }
+}

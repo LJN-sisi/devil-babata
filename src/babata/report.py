@@ -84,13 +84,21 @@ def _dig(obj, dotted: str):
     return obj
 
 
+def _rel(cfg: Config, path: Path) -> str:
+    """A display path: project-relative when possible, absolute for external documents."""
+    try:
+        return path.relative_to(cfg.root).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
 def _found_at(cfg: Config, value: str) -> str:
     for d in cfg.documents:
         if not d.exists():
             continue
         for i, line in enumerate(read(d).splitlines(), 1):
             if value in line:
-                return f"{d.relative_to(cfg.root).as_posix()}:{i}"
+                return f"{_rel(cfg, d)}:{i}"
     return ""
 
 
@@ -184,7 +192,7 @@ def collect(cfg: Config) -> dict:
         if d.exists():
             txt = read(d)
             documents.append({
-                "path": d.relative_to(cfg.root).as_posix(),
+                "path": _rel(cfg, d),
                 "sha256": sha256(d),
                 "lines": len(txt.splitlines()),
             })

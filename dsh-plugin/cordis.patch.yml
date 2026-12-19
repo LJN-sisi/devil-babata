@@ -1,0 +1,5 @@
+# babata-dsh: registers the execution-evidence audit tools (babata_check, babata_report).
+- insert:
+    - id: babata-dsh
+      name: babata-dsh
+      config: {}

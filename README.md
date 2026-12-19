@@ -119,6 +119,22 @@ Paths resolve against the directory holding `audit.toml`, so the project is relo
 Open [`docs/sample/REPORT.html`](docs/sample/REPORT.html) to see one (generated from `examples/mini_project`).
 The report's own sha256 is computed over the canonical JSON without `generated`, so the same project state always yields the same fingerprint.
 
+## AI plugin (DeepSeek Harness)
+
+`dsh-plugin/` ships a DeepSeek Harness bundle, **babata-dsh**, that registers two model tools —
+`babata_check` and `babata_report` — plus a matching skill, `babata-audit`:
+
+```
+dsh-plugin/
+  package.json  cordis.patch.yml  index.js  icon.svg  locale/{en,zh}.json  README.md
+  skills/babata-audit/SKILL.md
+```
+
+Install: `dsh plugin --profile <profile> add ./dsh-plugin` (or **Plugins → Add plugin** → this
+directory), then copy `dsh-plugin/skills/babata-audit/` to `~/.dsh/skills/`.
+Configure `config` (path to `audit.toml`) in the plugin settings, or pass `{"config": "..."}` on
+each call. The plugin needs the `babata` CLI installed (`pip install -e .`).
+
 ## Tamper evidence, not tamper proof
 
 Everything lives in one folder. Someone who can rewrite the whole folder can also

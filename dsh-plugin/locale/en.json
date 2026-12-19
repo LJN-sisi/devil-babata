@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Babata audit",
+    "description": "Execution-evidence audit for research claims: babata_check runs the five checks on an audit project (evidence, recompute, spec, conservation, kinds) and returns each check's status and findings; babata_report writes the Audit Passport (REPORT.html, REPORT.md, report.json). Set the path to audit.toml in the plugin config or pass it per call. Requires the babata CLI (python -m pip install -e devil-babata)."
+  }
+}

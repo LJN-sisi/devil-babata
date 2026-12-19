@@ -132,6 +132,25 @@ class TestSourceAudit(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_8_report_with_external_document(self):
+        tmp = Path(tempfile.mkdtemp(prefix="babata-ext-"))
+        try:
+            dest = tmp / "proj"
+            shutil.copytree(EXAMPLE, dest)
+            (tmp / "paper.md").write_text("slope 0.042 and intercept 0.931.\n", encoding="utf-8")
+            cfg = dest / "audit.toml"
+            text = cfg.read_text(encoding="utf-8").replace(
+                'documents = ["published/paper.md"]', 'documents = ["../paper.md"]')
+            cfg.write_text(text, encoding="utf-8")
+            out = tmp / "rep"
+            r = run("report", "--out", str(out), config=cfg)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            d = json.loads((out / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(d["verdict"], "pass")
+            self.assertTrue(d["documents"][0]["path"].endswith("paper.md"))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()
