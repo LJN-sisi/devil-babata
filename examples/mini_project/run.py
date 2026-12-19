@@ -41,7 +41,7 @@ def main():
         "n_excluded": {"truncated": 4},
     }
     out.write_text(json.dumps(metrics, ensure_ascii=False, indent=1, sort_keys=True),
-                   encoding="utf-8")
+                   encoding="utf-8", newline="\n")
 
     record_run(HERE, "r_auc", SPEC,
                inputs=["data/results.csv"],

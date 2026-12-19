@@ -60,7 +60,8 @@ def record_run(root: str | Path, run_id: str, spec: dict, *, inputs: list[str],
         "exit_code": exit_code,
     }
     (runs / run_id / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+        json.dumps(manifest, ensure_ascii=False, indent=1, sort_keys=True),
+        encoding="utf-8", newline="\n")
 
     index = runs / "index.jsonl"
     prev = ""
@@ -75,7 +76,7 @@ def record_run(root: str | Path, run_id: str, spec: dict, *, inputs: list[str],
     with index.open("a", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(rec, ensure_ascii=False, sort_keys=True,
                             separators=(",", ":")) + "\n")
-    (runs / "HEAD").write_text(sha_bytes(canonical(rec)) + "\n", encoding="utf-8")
+    (runs / "HEAD").write_text(sha_bytes(canonical(rec)) + "\n", encoding="utf-8", newline="\n")
     return manifest
 
 
