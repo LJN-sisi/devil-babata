@@ -5,6 +5,7 @@
 - DeepSeek Harness AI plugin under `dsh-plugin/`: bundle `babata-dsh` registering the model tools `babata_check` and `babata_report`, plus the agent skill `babata-audit`.
 - `dsh-plugin`: right-sidebar page tab **Audit passport (source)** (client.js) that shows `REPORT.html` from `/babata/api/passport`; the palette follows the host theme.
 - HTML passport restyled in a Chinese classical look (rice paper, cinnabar seal, vertical title strip, corner ornaments); a failing check tile now lists its findings (message and `where`) in place; palette vars for the sidebar host theme were updated to match.
+- HTML passport: trimmed explanatory copy — per-check rule sentences, redundant count/ident/brand labels, command comments, and the long footer are gone; the summary and limits are shorter.
 - `report`: documents referenced by absolute path outside the project root no longer fail `found_at`/path computation.
 
 ## v0.1.0 — 2026-12-20

@@ -46,7 +46,6 @@ code{font-family:var(--mono); font-size:.82em; letter-spacing:0; background:var(
 .brand .dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--seal); transform:translateY(-2px)}
 .brand b{font-size:18px; letter-spacing:.06em; font-weight:600}
 .brand .br-zh{font-size:16px; letter-spacing:.1em}
-.brand .br-en{font-family:var(--song); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
 .meta{font-family:var(--mono); font-size:11.5px; letter-spacing:.02em; color:var(--muted)}
 .hero{display:flex; gap:32px; align-items:flex-start; padding:38px 0 26px}
 .hero-main{flex:1 1 auto; min-width:0}
@@ -64,7 +63,6 @@ code{font-family:var(--mono); font-size:.82em; letter-spacing:0; background:var(
 .count:first-child{border-left:0; padding-left:2px}
 .count b{display:block; font-family:var(--kai); font-size:30px; line-height:1.05; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:.01em}
 .count .lab{display:block; font-family:var(--kai); font-size:12.5px; letter-spacing:.06em; margin-top:2px}
-.count .en{display:block; margin-top:1px}
 .en{font-family:var(--song); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
 .ident{flex:0 0 150px; width:150px; display:flex; flex-direction:column; align-items:flex-end; gap:10px; text-align:right}
 .ident-meta{display:flex; flex-direction:column; align-items:flex-end; gap:8px; min-width:0}
@@ -84,15 +82,14 @@ h2.sec .num{font-family:var(--kai); font-size:14px; letter-spacing:.06em; color:
 h2.sec .zh-h{font-family:var(--kai)}
 h2.sec .en{font-size:11.5px; letter-spacing:.2em; font-weight:400}
 .tiles{display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:0; border-top:1px solid var(--rule); border-left:1px solid var(--rule)}
-.tile{position:relative; padding:14px 16px 12px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule);
- min-height:86px; background:var(--panel)}
+.tile{position:relative; padding:12px 16px 10px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule);
+ min-height:64px; background:var(--panel)}
 .tile.is-bad{background:var(--panel); background:color-mix(in srgb, var(--bad) 5%, var(--panel)); box-shadow:inset 3px 0 0 var(--bad)}
 .tile .row{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
 .tile .nm{font-family:var(--mono); font-size:13px; letter-spacing:.01em; min-width:0; overflow-wrap:anywhere}
 .tile .nm em{font-style:normal; font-family:var(--kai); font-size:12px; letter-spacing:.06em; color:var(--muted); margin-left:8px}
 .tile .ok{color:var(--ok); font-family:var(--song); font-size:11.5px; letter-spacing:.12em; white-space:nowrap}
 .tile .bad{color:var(--bad); font-family:var(--song); font-size:11.5px; letter-spacing:.12em; white-space:nowrap}
-.tile .rule{font-size:11.8px; line-height:1.55; color:var(--muted); margin:8px 0 0}
 .issues{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px}
 .issues li{padding-top:8px; border-top:1px dashed var(--rule-soft); font-size:13px; line-height:1.6; overflow-wrap:anywhere}
 .issues .why{display:inline-block; font-family:var(--kai); font-size:9.5px; letter-spacing:.14em; color:var(--bad); border:1px solid var(--bad); padding:0 4px; margin-right:6px; vertical-align:1px; white-space:nowrap; line-height:1.5}
@@ -265,11 +262,10 @@ def _tile(ck: dict, findings: list, gloss: dict) -> str:
                 for f in findings)
         else:
             items = ("<li><span class='why'>问题</span><span class='msg'>"
-                     "该检查未通过，未返回详情（见下方问题清单）。</span></li>")
+                     "该检查未通过，未返回详情。</span></li>")
         issues = "<ul class='issues'>" + items + "</ul>"
-    return ("<div class='tile%s'><div class='row'><span class='nm'>%s</span>%s</div>"
-            "<p class='rule'>%s</p>%s</div>"
-            % (" is-bad" if bad else "", name, mark, _e(ck.get("rule", "")), issues))
+    return ("<div class='tile%s'><div class='row'><span class='nm'>%s</span>%s</div>%s</div>"
+            % (" is-bad" if bad else "", name, mark, issues))
 
 
 def render_html(d: dict) -> str:
@@ -310,29 +306,27 @@ def render_html(d: dict) -> str:
     n_limits = next(nums)
 
     if ok:
-        zh = ["%d 条检查全部通过；%d 个数字都绑定到已记录的运行。" % (s["checks"], s["claims"]),
-              "哈希链完整，链头 <code>%s</code>。" % _e((d["chain"]["head"] or "—")[:16]),
-              "无 <code>assumed</code> 值进入发表文本。"]
+        zh = ["%d 条检查全部通过；%d 个数字绑定到已记录的运行。" % (s["checks"], s["claims"]),
+              "链头 <code>%s</code>；无 <code>assumed</code> 值进入发表文本。" % _e((d["chain"]["head"] or "—")[:16])]
     else:
-        zh = ["<b>%d 条检查报告了问题</b>，见下方标 ✗ 的检查框与问题清单。" % s["failed"],
-              "哈希链仍记录在 <code>%s</code>。" % _e((d["chain"]["head"] or "—")[:16])]
+        zh = ["<b>%d 条检查报告了问题</b>。" % s["failed"]]
     zh_html = "<div class='zh'><h2>中文摘要</h2><ul>" + "".join("<li>%s</li>" % z for z in zh) + "</ul></div>"
 
     counts = "".join(
-        "<div class='count'><b>%s</b><span class='lab'>%s</span><span class='en'>%s</span></div>" % (v, zh_label, en)
-        for v, zh_label, en in (
-            (s["claims"], "声明", "claims"),
-            (s["runs"], "运行", "runs"),
-            (s["documents"], "文档", "documents"),
-            ("%d/%d" % (s["passed"], s["checks"]), "通过", "checks pass"),
+        "<div class='count'><b>%s</b><span class='lab'>%s</span></div>" % (v, zh_label)
+        for v, zh_label in (
+            (s["claims"], "声明"),
+            (s["runs"], "运行"),
+            (s["documents"], "文档"),
+            ("%d/%d" % (s["passed"], s["checks"]), "通过"),
         ))
 
     ident = ("<div class='ident'><div class='print'>%s</div>"
-             "<div class='ident-meta'><div class='cap'>链纹 · chain seal</div>"
+             "<div class='ident-meta'><div class='cap'>链纹</div>"
              "<div class='sha'>report sha256<br>%s</div></div></div>"
              % (identicon(head), _e(d["report_sha256"])))
     brand = ("<div class='brand'><span class='dot'></span><b>babata</b>"
-             "<span class='br-zh'>源头审计</span><span class='br-en'>execution-evidence audit</span></div>")
+             "<span class='br-zh'>源头审计</span></div>")
 
     return """<!doctype html>
 <html lang="en">
@@ -382,20 +376,19 @@ def render_html(d: dict) -> str:
 %(chain)s
 
 %(h_verify)s
-<pre id="cmds">babata check                      # expect %(checks)d PASS
-sha256sum runs/%(firstrun)s/out.json   # compare with the output sha above</pre>
+<pre id="cmds">babata check
+sha256sum runs/%(firstrun)s/out.json</pre>
 
 %(findings)s
 
 %(h_limits)s
 <div class="limits"><ul>
-<li><b>tamper-evident, not tamper-proof</b> — anyone who can rewrite the whole folder can recompute the chain; anchor <code>runs/HEAD</code> elsewhere if you need more.</li>
-<li>it checks agreement with the run, not whether the run itself is right.</li>
-<li><code>recompute</code> compares the document with the run output, not with the world.</li>
-<li>it cannot replace pre-registration, and it does not re-run anything.</li>
+<li><b>tamper-evident, not tamper-proof</b> — whoever can rewrite the folder can recompute the chain.</li>
+<li>it checks agreement with the run, not whether the run is right.</li>
+<li>it does not re-run anything, and cannot replace pre-registration.</li>
 </ul></div>
 
-<footer>Generated by %(tool)s %(ver)s on %(gen)s · config: audit.toml · report sha256 %(rsha16)s</footer>
+<footer>report sha256 %(rsha16)s</footer>
 </div>
 </main>
 </body>
@@ -409,9 +402,8 @@ sha256sum runs/%(firstrun)s/out.json   # compare with the output sha above</pre>
         "badcls": "" if ok else " fail",
         "status": "AUDITED" if ok else "FAILED",
         "oneline": _e(
-            ("All %d checks passed on %d claims, %d recorded run(s); chain head %s."
-             % (s["checks"], s["claims"], s["runs"], (d["chain"]["head"] or "—")[:12])) if ok else
-            ("%d of %d checks reported findings; see the checks marked ✗ below." % (s["failed"], s["checks"]))),
+            "All checks passed." if ok else
+            ("%d of %d checks reported findings." % (s["failed"], s["checks"]))),
         "counts": counts,
         "ident": ident,
         "brand": brand,

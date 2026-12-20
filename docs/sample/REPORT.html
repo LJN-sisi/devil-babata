@@ -45,7 +45,6 @@ code{font-family:var(--mono); font-size:.82em; letter-spacing:0; background:var(
 .brand .dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--seal); transform:translateY(-2px)}
 .brand b{font-size:18px; letter-spacing:.06em; font-weight:600}
 .brand .br-zh{font-size:16px; letter-spacing:.1em}
-.brand .br-en{font-family:var(--song); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
 .meta{font-family:var(--mono); font-size:11.5px; letter-spacing:.02em; color:var(--muted)}
 .hero{display:flex; gap:32px; align-items:flex-start; padding:38px 0 26px}
 .hero-main{flex:1 1 auto; min-width:0}
@@ -63,7 +62,6 @@ code{font-family:var(--mono); font-size:.82em; letter-spacing:0; background:var(
 .count:first-child{border-left:0; padding-left:2px}
 .count b{display:block; font-family:var(--kai); font-size:30px; line-height:1.05; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:.01em}
 .count .lab{display:block; font-family:var(--kai); font-size:12.5px; letter-spacing:.06em; margin-top:2px}
-.count .en{display:block; margin-top:1px}
 .en{font-family:var(--song); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
 .ident{flex:0 0 150px; width:150px; display:flex; flex-direction:column; align-items:flex-end; gap:10px; text-align:right}
 .ident-meta{display:flex; flex-direction:column; align-items:flex-end; gap:8px; min-width:0}
@@ -83,15 +81,14 @@ h2.sec .num{font-family:var(--kai); font-size:14px; letter-spacing:.06em; color:
 h2.sec .zh-h{font-family:var(--kai)}
 h2.sec .en{font-size:11.5px; letter-spacing:.2em; font-weight:400}
 .tiles{display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:0; border-top:1px solid var(--rule); border-left:1px solid var(--rule)}
-.tile{position:relative; padding:14px 16px 12px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule);
- min-height:86px; background:var(--panel)}
+.tile{position:relative; padding:12px 16px 10px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule);
+ min-height:64px; background:var(--panel)}
 .tile.is-bad{background:var(--panel); background:color-mix(in srgb, var(--bad) 5%, var(--panel)); box-shadow:inset 3px 0 0 var(--bad)}
 .tile .row{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
 .tile .nm{font-family:var(--mono); font-size:13px; letter-spacing:.01em; min-width:0; overflow-wrap:anywhere}
 .tile .nm em{font-style:normal; font-family:var(--kai); font-size:12px; letter-spacing:.06em; color:var(--muted); margin-left:8px}
 .tile .ok{color:var(--ok); font-family:var(--song); font-size:11.5px; letter-spacing:.12em; white-space:nowrap}
 .tile .bad{color:var(--bad); font-family:var(--song); font-size:11.5px; letter-spacing:.12em; white-space:nowrap}
-.tile .rule{font-size:11.8px; line-height:1.55; color:var(--muted); margin:8px 0 0}
 .issues{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px}
 .issues li{padding-top:8px; border-top:1px dashed var(--rule-soft); font-size:13px; line-height:1.6; overflow-wrap:anywhere}
 .issues .why{display:inline-block; font-family:var(--kai); font-size:9.5px; letter-spacing:.14em; color:var(--bad); border:1px solid var(--bad); padding:0 4px; margin-right:6px; vertical-align:1px; white-space:nowrap; line-height:1.5}
@@ -168,7 +165,7 @@ footer{margin-top:56px; border-top:1px solid var(--rule); padding-top:14px; text
 <div class="frame">
 <span class='corner tl'><svg viewBox='0 0 26 26' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.4' aria-hidden='true'><path d='M2 25V2h23'/><path d='M7 20V7h13'/><path d='M12 15v-3h3'/></svg></span><span class='corner tr'><svg viewBox='0 0 26 26' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.4' aria-hidden='true'><path d='M2 25V2h23'/><path d='M7 20V7h13'/><path d='M12 15v-3h3'/></svg></span><span class='corner br'><svg viewBox='0 0 26 26' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.4' aria-hidden='true'><path d='M2 25V2h23'/><path d='M7 20V7h13'/><path d='M12 15v-3h3'/></svg></span><span class='corner bl'><svg viewBox='0 0 26 26' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.4' aria-hidden='true'><path d='M2 25V2h23'/><path d='M7 20V7h13'/><path d='M12 15v-3h3'/></svg></span><aside class='tick' aria-hidden='true'><span class='tick-zh'>审计凭证</span><span class='tick-en'>babata</span></aside>
 <header class="masthead">
-  <div class='brand'><span class='dot'></span><b>babata</b><span class='br-zh'>源头审计</span><span class='br-en'>execution-evidence audit</span></div>
+  <div class='brand'><span class='dot'></span><b>babata</b><span class='br-zh'>源头审计</span></div>
   <div class="meta">babata 0.1.0 · 2026-12-19T15:22:15Z</div>
 </header>
 
@@ -178,18 +175,18 @@ footer{margin-top:56px; border-top:1px solid var(--rule); padding-top:14px; text
       <svg class='seal pass' viewBox='0 0 120 120' role='img' aria-label='验讫印'><rect x='2' y='2' width='116' height='116' rx='7' fill='var(--seal)'/><rect x='8.5' y='8.5' width='103' height='103' rx='3' fill='none' stroke='var(--seal-ink)' stroke-width='2'/><text class='seal-t' x='60' y='52' text-anchor='middle'>验</text><text class='seal-t' x='60' y='98' text-anchor='middle'>讫</text></svg>
       <div class="verdict-text">
         <p class="status">AUDITED</p>
-        <p class="oneline">All 5 checks passed on 4 claims, 1 recorded run(s); chain head f66448687843.</p>
+        <p class="oneline">All checks passed.</p>
       </div>
     </div>
-    <div class="counts"><div class='count'><b>4</b><span class='lab'>声明</span><span class='en'>claims</span></div><div class='count'><b>1</b><span class='lab'>运行</span><span class='en'>runs</span></div><div class='count'><b>1</b><span class='lab'>文档</span><span class='en'>documents</span></div><div class='count'><b>5/5</b><span class='lab'>通过</span><span class='en'>checks pass</span></div></div>
+    <div class="counts"><div class='count'><b>4</b><span class='lab'>声明</span></div><div class='count'><b>1</b><span class='lab'>运行</span></div><div class='count'><b>1</b><span class='lab'>文档</span></div><div class='count'><b>5/5</b><span class='lab'>通过</span></div></div>
   </div>
-  <div class='ident'><div class='print'><svg viewBox="0 0 72 72" role="img" aria-label="chain fingerprint" fill="currentColor"><rect x="16" y="0" width="7" height="7" rx="1.4"/><rect x="48" y="0" width="7" height="7" rx="1.4"/><rect x="24" y="8" width="7" height="7" rx="1.4"/><rect x="40" y="8" width="7" height="7" rx="1.4"/><rect x="8" y="16" width="7" height="7" rx="1.4"/><rect x="56" y="16" width="7" height="7" rx="1.4"/><rect x="16" y="16" width="7" height="7" rx="1.4"/><rect x="48" y="16" width="7" height="7" rx="1.4"/><rect x="16" y="24" width="7" height="7" rx="1.4"/><rect x="48" y="24" width="7" height="7" rx="1.4"/><rect x="0" y="32" width="7" height="7" rx="1.4"/><rect x="64" y="32" width="7" height="7" rx="1.4"/><rect x="24" y="32" width="7" height="7" rx="1.4"/><rect x="40" y="32" width="7" height="7" rx="1.4"/><rect x="0" y="40" width="7" height="7" rx="1.4"/><rect x="64" y="40" width="7" height="7" rx="1.4"/><rect x="8" y="40" width="7" height="7" rx="1.4"/><rect x="56" y="40" width="7" height="7" rx="1.4"/><rect x="24" y="40" width="7" height="7" rx="1.4"/><rect x="40" y="40" width="7" height="7" rx="1.4"/><rect x="32" y="40" width="7" height="7" rx="1.4"/><rect x="8" y="48" width="7" height="7" rx="1.4"/><rect x="56" y="48" width="7" height="7" rx="1.4"/><rect x="32" y="48" width="7" height="7" rx="1.4"/><rect x="0" y="64" width="7" height="7" rx="1.4"/><rect x="64" y="64" width="7" height="7" rx="1.4"/><rect x="24" y="64" width="7" height="7" rx="1.4"/><rect x="40" y="64" width="7" height="7" rx="1.4"/><rect x="32" y="64" width="7" height="7" rx="1.4"/></svg></div><div class='ident-meta'><div class='cap'>链纹 · chain seal</div><div class='sha'>report sha256<br>58f8c8ec1de2927ba4641a354297291c32afcc0fe2bb17a3324a644f5677a9cb</div></div></div>
+  <div class='ident'><div class='print'><svg viewBox="0 0 72 72" role="img" aria-label="chain fingerprint" fill="currentColor"><rect x="16" y="0" width="7" height="7" rx="1.4"/><rect x="48" y="0" width="7" height="7" rx="1.4"/><rect x="24" y="8" width="7" height="7" rx="1.4"/><rect x="40" y="8" width="7" height="7" rx="1.4"/><rect x="8" y="16" width="7" height="7" rx="1.4"/><rect x="56" y="16" width="7" height="7" rx="1.4"/><rect x="16" y="16" width="7" height="7" rx="1.4"/><rect x="48" y="16" width="7" height="7" rx="1.4"/><rect x="16" y="24" width="7" height="7" rx="1.4"/><rect x="48" y="24" width="7" height="7" rx="1.4"/><rect x="0" y="32" width="7" height="7" rx="1.4"/><rect x="64" y="32" width="7" height="7" rx="1.4"/><rect x="24" y="32" width="7" height="7" rx="1.4"/><rect x="40" y="32" width="7" height="7" rx="1.4"/><rect x="0" y="40" width="7" height="7" rx="1.4"/><rect x="64" y="40" width="7" height="7" rx="1.4"/><rect x="8" y="40" width="7" height="7" rx="1.4"/><rect x="56" y="40" width="7" height="7" rx="1.4"/><rect x="24" y="40" width="7" height="7" rx="1.4"/><rect x="40" y="40" width="7" height="7" rx="1.4"/><rect x="32" y="40" width="7" height="7" rx="1.4"/><rect x="8" y="48" width="7" height="7" rx="1.4"/><rect x="56" y="48" width="7" height="7" rx="1.4"/><rect x="32" y="48" width="7" height="7" rx="1.4"/><rect x="0" y="64" width="7" height="7" rx="1.4"/><rect x="64" y="64" width="7" height="7" rx="1.4"/><rect x="24" y="64" width="7" height="7" rx="1.4"/><rect x="40" y="64" width="7" height="7" rx="1.4"/><rect x="32" y="64" width="7" height="7" rx="1.4"/></svg></div><div class='ident-meta'><div class='cap'>链纹</div><div class='sha'>report sha256<br>58f8c8ec1de2927ba4641a354297291c32afcc0fe2bb17a3324a644f5677a9cb</div></div></div>
 </section>
 
-<div class='zh'><h2>中文摘要</h2><ul><li>5 条检查全部通过；4 个数字都绑定到已记录的运行。</li><li>哈希链完整，链头 <code>f664486878430359</code>。</li><li>无 <code>assumed</code> 值进入发表文本。</li></ul></div>
+<div class='zh'><h2>中文摘要</h2><ul><li>5 条检查全部通过；4 个数字绑定到已记录的运行。</li><li>链头 <code>f664486878430359</code>；无 <code>assumed</code> 值进入发表文本。</li></ul></div>
 
 <h2 class='sec'><span class='num'>壹</span><span class='zh-h'>核查</span><span class='en'>Checks</span></h2>
-<div class="tiles"><div class='tile'><div class='row'><span class='nm'>evidence<em>证据</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>the hash chain verifies; every claim&#x27;s run succeeded and its output still hashes to what the run recorded</p></div><div class='tile'><div class='row'><span class='nm'>recompute<em>复算</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>the value in the document equals the value extracted from the run&#x27;s output</p></div><div class='tile'><div class='row'><span class='nm'>spec<em>规格</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>the claim was measured under the same definition as its run</p></div><div class='tile'><div class='row'><span class='nm'>conservation<em>守恒</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>every run: total == used + sum(excluded)</p></div><div class='tile'><div class='row'><span class='nm'>kinds<em>类型</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>assumed values never reach a published document</p></div></div>
+<div class="tiles"><div class='tile'><div class='row'><span class='nm'>evidence<em>证据</em></span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>recompute<em>复算</em></span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>spec<em>规格</em></span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>conservation<em>守恒</em></span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>kinds<em>类型</em></span><span class='ok'>✓ PASS</span></div></div></div>
 
 <h2 class='sec'><span class='num'>贰</span><span class='zh-h'>声明与证据</span><span class='en'>Claims → evidence</span></h2>
 <div class="tw"><table>
@@ -203,20 +200,19 @@ footer{margin-top:56px; border-top:1px solid var(--rule); padding-top:14px; text
 <div class="chain"><div class="block"><b>r_auc</b>manifest <code>70eb0b4f8f61</code><br>counts 40 = 36 + 4</div><div class="head">HEAD f664486878430359…</div></div>
 
 <h2 class='sec'><span class='num'>肆</span><span class='zh-h'>自行复核</span><span class='en'>Verify it yourself</span></h2>
-<pre id="cmds">babata check                      # expect 5 PASS
-sha256sum runs/r_auc/out.json   # compare with the output sha above</pre>
+<pre id="cmds">babata check
+sha256sum runs/r_auc/out.json</pre>
 
 
 
 <h2 class='sec'><span class='num'>伍</span><span class='zh-h'>此证不足</span><span class='en'>What this does not establish</span></h2>
 <div class="limits"><ul>
-<li><b>tamper-evident, not tamper-proof</b> — anyone who can rewrite the whole folder can recompute the chain; anchor <code>runs/HEAD</code> elsewhere if you need more.</li>
-<li>it checks agreement with the run, not whether the run itself is right.</li>
-<li><code>recompute</code> compares the document with the run output, not with the world.</li>
-<li>it cannot replace pre-registration, and it does not re-run anything.</li>
+<li><b>tamper-evident, not tamper-proof</b> — whoever can rewrite the folder can recompute the chain.</li>
+<li>it checks agreement with the run, not whether the run is right.</li>
+<li>it does not re-run anything, and cannot replace pre-registration.</li>
 </ul></div>
 
-<footer>Generated by babata 0.1.0 on 2026-12-19T15:22:15Z · config: audit.toml · report sha256 58f8c8ec1de2927b</footer>
+<footer>report sha256 58f8c8ec1de2927b</footer>
 </div>
 </main>
 </body>
