@@ -25,8 +25,8 @@ const PASSPORT_PATH = '/babata/api/passport'
 /** The most recent report directory produced by babata_report in this process. */
 let lastReportDir = ''
 const THEME_VARS = {
-  light: '--ink:#181818;--paper:#f7f3ea;--panel:#fffdf7;--muted:#6f675c;--rule:#d9d2c2;--accent:#c0392b;--ok:#1e7a4c;--bad:#b3261e',
-  dark: '--ink:#ece7db;--paper:#111110;--panel:#181614;--muted:#9b937f;--rule:#2e2b25;--accent:#ff6a5a;--ok:#4ec27f;--bad:#ff6a5a',
+  light: '--paper:#f1e7d3;--paper-deep:#e7dcc4;--panel:#fbf4e3;--ink:#221c14;--muted:#756855;--rule:#c8b68f;--rule-soft:#ded2b7;--seal:#a32a20;--seal-ink:#f7efdd;--gold:#9b7c45;--ok:#3e6b54;--bad:#a32a20;--accent:#9d2f25',
+  dark: '--paper:#14100b;--paper-deep:#1b1610;--panel:#1f1a13;--ink:#eadfc6;--muted:#a6967d;--rule:#3d3424;--rule-soft:#2b2419;--seal:#c2473a;--seal-ink:#f7efdd;--gold:#b89a63;--ok:#7fbf9b;--bad:#e07a6b;--accent:#d3665a',
 }
 
 

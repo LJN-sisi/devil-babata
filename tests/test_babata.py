@@ -95,6 +95,9 @@ class TestSourceAudit(unittest.TestCase):
             self.assertNotIn("src=", h)
             self.assertNotIn("<link", h)
             self.assertLess(len(h), 200_000)
+            self.assertIn("class='seal pass'", h)
+            self.assertIn("核查", h)
+            self.assertNotIn("class='issues'", h)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
@@ -129,6 +132,9 @@ class TestSourceAudit(unittest.TestCase):
             h = (out / "REPORT.html").read_text(encoding="utf-8")
             self.assertIn("FAILED", h)
             self.assertIn("Findings", h)
+            self.assertIn("class='issues'", h)
+            self.assertIn("claim slope", h)
+            self.assertIn("run output says 0.042", h)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
